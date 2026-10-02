@@ -43,6 +43,10 @@ document.getElementById('navToggle').addEventListener('click', () => {
 /* --------------------------------------------------------------
    CARTA — productos reales (mencionados en reseñas/Instagram/Maps),
    sin precios publicados en ningún canal. Todos marcados "Consultar".
+   02-10-2026: las notas de cada categoría le hablaban a Matías
+   («categoría real, tal como aparece…») y se leían en la página;
+   reescritas para el cliente. El alt de la pizarra decía «foto
+   referencial, no del local» y es falso: la pizarra es SUYA.
 -------------------------------------------------------------- */
 const CATEGORIES = [
   { id: 'cafe', label: 'Café' },
@@ -57,7 +61,7 @@ const MENU = {
       { n: 'Café con canela', d: 'Su bebida de sello, con un toque de canela espolvoreada.' },
       { n: 'Mocaccino', d: 'Café, chocolate y leche texturizada.' },
     ],
-    note: 'Categoría real, tal como aparece en la pizarra de menú del local.'
+    note: 'Pregúntanos por los precios en el local o por WhatsApp.'
   },
   reposteria: {
     photo: 'fotos/pizarra-menu.jpg',
@@ -68,14 +72,14 @@ const MENU = {
       { n: 'Donuts', d: 'De la vitrina, con distintas coberturas.' },
       { n: 'Pie de Limón', d: 'El plato más destacado del local según Google Maps.' },
     ],
-    note: 'Categorías reales, tal como aparecen en la pizarra de menú del local (foto real arriba). Precios a confirmar directamente.'
+    note: 'Lo que hay en vitrina cambia: pregúntanos qué tenemos hoy y sus precios.'
   },
   te: {
     items: [
       { n: 'Té', d: 'Selección de té e infusiones.' },
       { n: 'Promociones', d: 'Combos de desayuno y té de la tarde — mencionados en reseñas de clientes.' },
     ],
-    note: 'El "Emporio" de chocolates es otra línea propia del local (destacado de su Instagram), aparte de la carta de la cafetería.'
+    note: 'Y en nuestro Emporio, chocolates para regalar o darse un gusto.'
   }
 };
 
@@ -96,7 +100,7 @@ CATEGORIES.forEach((cat, i) => {
   panel.id = 'panel-' + cat.id;
   if (data.photo) {
     const img = document.createElement('img');
-    img.src = data.photo; img.alt = cat.label + ' (foto referencial, no del local)'; img.className = 'menu-cat-photo';
+    img.src = data.photo; img.alt = 'Pizarra con la carta de ' + cat.label.toLowerCase() + ' de Café Kanela'; img.className = 'menu-cat-photo';
     panel.appendChild(img);
   }
   const grid = document.createElement('div');
